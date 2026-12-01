@@ -95,10 +95,71 @@ Conclusão prevista em 2028</code></pre>
       </header>
 
       <div class="project-list">
-        <article class="project-card featured" id="wallet-api">
+        <article class="project-card featured" id="ayvu">
           <div class="project-heading">
             <div>
               <p class="project-number">Projeto 01</p>
+              <h3>Ayvu</h3>
+              <p class="stack">Python 3.11+ · SQLite · Ollama · pytest</p>
+            </div>
+            <p class="status active"><span></span>CLI funcional · evolução ativa · <time datetime="2026-09">set/2026</time></p>
+          </div>
+
+          <section class="review-demo" id="ayvu-demo" aria-labelledby="ayvu-demo-title">
+            <h4 id="ayvu-demo-title">Demonstração da revisão no Ayvu</h4>
+            <p>Execução local gravada com Ollama e Qwen3 8B em um trecho de teste.</p>
+            <dl class="review-excerpts">
+              <div><dt>Trecho em inglês</dt><dd lang="en">The deadline was moved up by two days.</dd></div>
+              <div><dt>Tradução inicial</dt><dd lang="pt-BR">O prazo foi adiado em dois dias.</dd></div>
+              <div><dt>Sugestão do modelo</dt><dd lang="pt-BR">O prazo foi antecipado em dois dias.</dd></div>
+            </dl>
+            <p class="review-finding"><strong>Problema grave de terminologia.</strong> O modelo identificou que “adiado” inverte o sentido de “moved up”. Abra uma das decisões para comparar o resultado no EPUB.</p>
+            <div class="review-decisions">
+              <details name="ayvu-decision">
+                <summary>Manter a tradução inicial</summary>
+                <p><strong>Trecho no EPUB</strong> <span lang="pt-BR">“O prazo foi adiado em dois dias.”</span></p>
+              </details>
+              <details name="ayvu-decision">
+                <summary>Aprovar a sugestão</summary>
+                <p><strong>Trecho no EPUB</strong> <span lang="pt-BR">“O prazo foi antecipado em dois dias.”</span></p>
+              </details>
+            </div>
+          </section>
+
+          <div class="project-layout">
+            <div class="project-copy">
+              <p class="project-intro">Ferramenta local-first para traduzir e revisar EPUBs sem alterar o original, preservando a estrutura do arquivo e enviando ao tradutor apenas conteúdo visível.</p>
+              <div class="detail-grid">
+                <div>
+                  <h4>Tradução e retomada</h4>
+                  <ul>
+                    <li>Preview, batch, seleção de capítulos, cache SQLite e modo cache-only.</li>
+                    <li>Checkpoints, retomada, glossários, memória por similaridade e revisão CSV.</li>
+                    <li>Controles de concorrência, rate limit, retries e validação do EPUB produzido.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Modelos e revisão</h4>
+                  <ul>
+                    <li>Tradução local com Ollama. Provedores remotos exigem consentimento por projeto.</li>
+                    <li>Revisão por LLM de problemas de sentido, terminologia e estilo.</li>
+                    <li>O leitor escolhe quais sugestões aplicar ao EPUB revisado.</li>
+                  </ul>
+                </div>
+              </div>
+              <a class="text-link" href="https://github.com/MichaelAlexandreDev/ayvu" target="_blank" rel="noopener noreferrer">Código, documentação e roadmap <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="architecture">
+              <img src="assets/ayvu-flow.svg" alt="Ayvu: EPUB original, extração de texto, cache exato; se necessário, memória opcional ou tradutor HTTP; glossário, novo EPUB e validação. Revisão opcional: CSV editado e apply-review com o EPUB original.">
+              <figcaption>O original não é sobrescrito; saídas EPUB geradas passam por validação.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project-card featured" id="wallet-api">
+          <div class="project-heading">
+            <div>
+              <p class="project-number">Projeto 02</p>
               <h3>Wallet API</h3>
               <p class="stack">Java 21 · Spring Boot · PostgreSQL · Docker</p>
             </div>
@@ -133,46 +194,6 @@ Conclusão prevista em 2028</code></pre>
             <figure class="architecture">
               <img src="assets/wallet-flow.svg" alt="Wallet API: POST com Idempotency-Key; chave repetida devolve a transferência original ou 409. Chave nova: transação com locks e rechecagem da chave, saldos, autorização externa ainda sob lock, persistência e commit; depois um worker notifica e registra SENT, nova tentativa ou FAILED no PostgreSQL.">
               <figcaption>O pagamento é confirmado independentemente da disponibilidade posterior do serviço de notificação.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project-card featured" id="ayvu">
-          <div class="project-heading">
-            <div>
-              <p class="project-number">Projeto 02</p>
-              <h3>Ayvu</h3>
-              <p class="stack">Python 3.11+ · SQLite · Ollama · pytest</p>
-            </div>
-            <p class="status active"><span></span>CLI funcional · evolução ativa · <time datetime="2026-09">set/2026</time></p>
-          </div>
-
-          <div class="project-layout">
-            <div class="project-copy">
-              <p class="project-intro">Ferramenta local-first para traduzir e revisar EPUBs sem alterar o original, preservando a estrutura do arquivo e enviando ao tradutor apenas conteúdo visível.</p>
-              <div class="detail-grid">
-                <div>
-                  <h4>Tradução e retomada</h4>
-                  <ul>
-                    <li>Preview, batch, seleção de capítulos, cache SQLite e modo cache-only.</li>
-                    <li>Checkpoints, retomada, glossários, memória por similaridade e revisão CSV.</li>
-                    <li>Controles de concorrência, rate limit, retries e validação do EPUB produzido.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>Modelos e revisão</h4>
-                  <ul>
-                    <li>Tradução local com Ollama. Provedores remotos exigem consentimento por projeto.</li>
-                    <li>Revisão por LLM de problemas de sentido, terminologia e estilo.</li>
-                    <li>O leitor escolhe quais sugestões aplicar ao EPUB revisado.</li>
-                  </ul>
-                </div>
-              </div>
-              <a class="text-link" href="https://github.com/MichaelAlexandreDev/ayvu" target="_blank" rel="noopener noreferrer">Código, documentação e roadmap <span aria-hidden="true">↗</span></a>
-            </div>
-            <figure class="architecture">
-              <img src="assets/ayvu-flow.svg" alt="Ayvu: EPUB original, extração de texto, cache exato; se necessário, memória opcional ou tradutor HTTP; glossário, novo EPUB e validação. Revisão opcional: CSV editado e apply-review com o EPUB original.">
-              <figcaption>O original não é sobrescrito; saídas EPUB geradas passam por validação.</figcaption>
             </figure>
           </div>
         </article>
